@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Help - SmartNav</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: { colors: { "primary": "#351a5b", "emergency": "#dc2626", "background-light": "#f7f6f8", "background-dark": "#18131f" }, fontFamily: { "display": ["Inter"] }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" } } }
+  }
+</script>
+<style>
+  body { min-height: 100vh; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative min-h-screen w-full flex flex-col">
+
+<header class="bg-white dark:bg-background-dark sticky top-0 z-50 border-b border-slate-100 dark:border-slate-800 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a href="homepage.html" class="text-primary dark:text-slate-100 flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors md:hidden">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <div class="bg-primary p-2 rounded-xl">
+          <span class="material-symbols-outlined text-white text-2xl">local_hospital</span>
+        </div>
+        <h2 class="text-slate-900 dark:text-white text-2xl font-black leading-tight tracking-tight">SmartNav</h2>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-8">
+      <a class="text-slate-500 hover:text-primary font-medium transition-colors" href="homepage.html">Home</a>
+      <a class="text-slate-500 hover:text-primary font-medium transition-colors" href="navigation_page.html">Navigation Map</a>
+      <a class="text-emergency font-bold flex items-center gap-1" href="#">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">report</span> Emergency Help
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="flex-1 max-w-7xl mx-auto w-full p-6 md:p-8 lg:p-12">
+  <div class="flex flex-col lg:flex-row gap-8 lg:items-start">
+
+    <!-- Left: Equipment Request Grid -->
+    <div class="flex-1 space-y-8">
+      <div class="bg-emergency/5 border border-emergency/10 rounded-2xl p-8 text-center lg:text-left">
+        <h1 class="text-emergency text-3xl md:text-4xl lg:text-5xl font-black leading-tight">Request Assistance Immediately</h1>
+        <p class="text-slate-600 dark:text-slate-400 text-lg mt-3">Select the equipment or support required. Live locations pulled from server.</p>
+      </div>
+
+      <!-- Equipment Cards — live from backend -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="equipment-cards">
+        <div class="col-span-2 text-center py-8 text-slate-400">
+          <span class="material-symbols-outlined text-4xl animate-spin">progress_activity</span>
+          <p class="mt-2 text-sm">Loading equipment locations...</p>
+        </div>
+      </div>
+
+      <!-- Request Help Button -->
+      <button onclick="requestHelp()" class="w-full flex h-24 items-center justify-center rounded-2xl bg-emergency text-white text-2xl font-black tracking-widest shadow-2xl shadow-emergency/40 active:scale-[0.98] transition-all uppercase group">
+        <span class="material-symbols-outlined mr-4 scale-[1.75] group-hover:animate-pulse" style="font-variation-settings:'FILL' 1">report</span>
+        REQUEST HELP NOW
+      </button>
+
+      <!-- Request confirmation -->
+      <div id="request-confirm" class="hidden bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
+        <span class="material-symbols-outlined text-green-600 text-4xl">check_circle</span>
+        <p class="font-bold text-green-700 mt-2">Help has been requested!</p>
+        <p class="text-sm text-green-600 mt-1">Staff have been notified. Please stay where you are.</p>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="w-full lg:w-[400px] flex flex-col gap-6">
+      <!-- Nearest ER -->
+      <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="text-primary dark:text-slate-100 text-xl font-black mb-6 flex items-center gap-3">
+          <span class="material-symbols-outlined">location_on</span> Nearest ER
+        </h3>
+        <div class="space-y-4">
+          <div class="w-full h-40 bg-slate-100 rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-5xl opacity-40">emergency</span>
+          </div>
+          <p class="text-xl font-extrabold text-slate-900 dark:text-white">East Wing - Ground Floor</p>
+          <div class="flex items-center gap-2 text-slate-500">
+            <span class="material-symbols-outlined text-base">directions_walk</span>
+            <p class="font-medium">240m away (Est. 3 min walk)</p>
+          </div>
+          <a href="navigation_page.html?station=entrance" class="flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors">
+            <span class="material-symbols-outlined">navigation</span> Start Navigation
+          </a>
+        </div>
+      </div>
+
+      <!-- Emergency Contacts -->
+      <div class="space-y-4">
+        <h3 class="text-slate-900 dark:text-white text-lg font-black flex items-center gap-2 px-2">
+          <span class="material-symbols-outlined">contact_phone</span> Emergency Contacts
+        </h3>
+        <a class="flex items-center justify-between p-6 rounded-2xl bg-emergency text-white shadow-lg shadow-emergency/20 hover:scale-[1.02] transition-transform" href="tel:112">
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-3xl">call</span>
+            <div>
+              <p class="text-xs uppercase font-black opacity-80">Universal Emergency</p>
+              <p class="text-2xl font-black leading-none">112</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined">chevron_right</span>
+        </a>
+        <a class="flex items-center justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:scale-[1.02] transition-transform" href="tel:204">
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary text-3xl">phone_in_talk</span>
+            <div>
+              <p class="text-xs text-slate-500 uppercase font-black">Hospital Front Desk</p>
+              <p class="text-2xl font-black text-slate-900 dark:text-white leading-none">Ext. 204</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+        </a>
+      </div>
+
+      <!-- Staff Mode Toggle -->
+      <div class="p-6 rounded-2xl bg-primary/5 border border-primary/20">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-primary flex items-center gap-2">
+            <span class="material-symbols-outlined">badge</span> Staff Mode
+          </h3>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="staff-toggle" class="sr-only peer" onchange="toggleStaffMode(this.checked)"/>
+            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+          </label>
+        </div>
+        <div id="staff-panel" class="hidden space-y-3">
+          <p class="text-sm text-slate-500">Select an equipment item and update its location:</p>
+          <select id="staff-equipment-select" class="w-full bg-white dark:bg-slate-800 border border-primary/20 rounded-xl p-3 text-sm font-medium"></select>
+          <input id="staff-location-input" type="text" placeholder="New location (e.g. Floor 2 - Near Lift)" class="w-full bg-white dark:bg-slate-800 border border-primary/20 rounded-xl p-3 text-sm"/>
+          <input id="staff-floor-input" type="number" placeholder="Floor number" class="w-full bg-white dark:bg-slate-800 border border-primary/20 rounded-xl p-3 text-sm"/>
+          <input id="staff-name-input" type="text" placeholder="Your name (e.g. Nurse Priya)" class="w-full bg-white dark:bg-slate-800 border border-primary/20 rounded-xl p-3 text-sm"/>
+          <button onclick="updateEquipment()" class="w-full bg-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined">update</span> Update Location
+          </button>
+          <div id="staff-result" class="hidden text-sm font-medium rounded-xl p-3"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 flex gap-2 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-background-dark px-4 pb-6 pt-2 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+  <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="homepage.html">
+    <span class="material-symbols-outlined">home</span>
+    <p class="text-[10px] font-medium">Home</p>
+  </a>
+  <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="navigation_page.html">
+    <span class="material-symbols-outlined">map</span>
+    <p class="text-[10px] font-medium">Map</p>
+  </a>
+  <a class="flex flex-1 flex-col items-center justify-center gap-1 text-emergency bg-emergency/5 rounded-xl py-1" href="#">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">report</span>
+    <p class="text-[10px] font-bold">Emergency</p>
+  </a>
+  <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="help_and_accessibility.html">
+    <span class="material-symbols-outlined">person</span>
+    <p class="text-[10px] font-medium">Help</p>
+  </a>
+</nav>
+</div>
+
+<script>
+const API_BASE = 'http://10.19.26.211:5000/api';
+const STAFF_KEY = 'hospital-staff-2024';
+let allEquipment = [];
+
+const typeIcons = { wheelchair:'accessible', oxygen:'air', stretcher:'bed', monitor:'monitor_heart' };
+
+async function loadEquipment() {
+  try {
+    const r = await fetch(`${API_BASE}/equipment`);
+    const data = await r.json();
+    allEquipment = data.data;
+
+    // Render cards
+    const container = document.getElementById('equipment-cards');
+    const types = [...new Set(allEquipment.map(e => e.type))];
+    container.innerHTML = types.map(type => {
+      const items = allEquipment.filter(e => e.type === type);
+      const avail = items.filter(e => e.available);
+      const first = items[0];
+      return `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col gap-4 rounded-2xl p-6 items-center text-center hover:border-emergency/50 hover:shadow-xl transition-all cursor-pointer group" onclick="showEquipmentDetail('${type}')">
+          <div class="bg-primary/5 dark:bg-primary/20 p-6 rounded-full group-hover:bg-emergency/10 transition-colors">
+            <span class="material-symbols-outlined text-primary dark:text-slate-100 text-5xl group-hover:text-emergency">${typeIcons[type]||'inventory_2'}</span>
+          </div>
+          <p class="text-slate-900 dark:text-white text-lg font-extrabold">${first.name}</p>
+          <div class="text-sm text-slate-500">${avail.length}/${items.length} available</div>
+          <div class="w-full text-left text-xs bg-slate-50 dark:bg-slate-800 rounded-xl p-3">
+            <span class="font-bold text-primary">Nearest:</span> ${avail[0]?.location || 'None available'}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Staff dropdown
+    const sel = document.getElementById('staff-equipment-select');
+    sel.innerHTML = allEquipment.map(e => `<option value="${e.id}">${e.icon} ${e.name} — ${e.location}</option>`).join('');
+
+  } catch {
+    document.getElementById('equipment-cards').innerHTML = `
+      <div class="col-span-2 bg-red-50 border border-red-200 rounded-xl p-6 text-center text-red-600 font-medium">
+        Could not load equipment data. Check server connection.
+      </div>`;
+  }
+}
+
+function showEquipmentDetail(type) {
+  const items = allEquipment.filter(e => e.type === type);
+  alert(items.map(e => `${e.icon} ${e.name}\nLocation: ${e.location}\nFloor: ${e.floor}\nStatus: ${e.available ? '✅ Available' : '❌ In Use'}\nUpdated by: ${e.updated_by}`).join('\n\n'));
+}
+
+function requestHelp() {
+  document.getElementById('request-confirm').classList.remove('hidden');
+  document.getElementById('request-confirm').scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleStaffMode(on) {
+  document.getElementById('staff-panel').classList.toggle('hidden', !on);
+}
+
+async function updateEquipment() {
+  const id = document.getElementById('staff-equipment-select').value;
+  const location = document.getElementById('staff-location-input').value.trim();
+  const floor = document.getElementById('staff-floor-input').value;
+  const updatedBy = document.getElementById('staff-name-input').value.trim();
+  const resultDiv = document.getElementById('staff-result');
+
+  if (!location || !updatedBy) {
+    resultDiv.className = 'text-sm font-medium rounded-xl p-3 bg-red-50 text-red-700';
+    resultDiv.textContent = 'Please fill in location and your name.';
+    resultDiv.classList.remove('hidden');
+    return;
+  }
+
+  try {
+    const r = await fetch(`${API_BASE}/equipment/${id}/location`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Staff-Key': STAFF_KEY },
+      body: JSON.stringify({ location, floor: parseInt(floor)||0, updated_by: updatedBy, available: true })
+    });
+    const data = await r.json();
+    if (data.success) {
+      resultDiv.className = 'text-sm font-medium rounded-xl p-3 bg-green-50 text-green-700';
+      resultDiv.textContent = `✅ Updated: ${data.data.name} → ${data.data.location}`;
+      loadEquipment(); // refresh
+    } else {
+      resultDiv.className = 'text-sm font-medium rounded-xl p-3 bg-red-50 text-red-700';
+      resultDiv.textContent = data.message || 'Update failed.';
+    }
+  } catch {
+    resultDiv.className = 'text-sm font-medium rounded-xl p-3 bg-red-50 text-red-700';
+    resultDiv.textContent = 'Server error. Check connection.';
+  }
+  resultDiv.classList.remove('hidden');
+}
+
+loadEquipment();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Navigation - SmartNav</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: { colors: { "primary": "#351a5b", "background-light": "#f7f6f8", "background-dark": "#18131f" }, fontFamily: { "display": ["Inter"] }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" } } }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .fill-icon { font-variation-settings: 'FILL' 1; }
+  body { min-height: 100dvh; }
+  .step-card { animation: slideIn 0.3s ease forwards; opacity: 0; }
+  @keyframes slideIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(16px); } }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+
+<header class="sticky top-0 z-50 bg-white dark:bg-background-dark border-b border-primary/10 px-4 md:px-8 py-3 flex items-center justify-between">
+  <div class="flex items-center gap-3 lg:gap-6">
+    <a href="homepage.html" class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+      <span class="material-symbols-outlined text-primary dark:text-slate-100">arrow_back</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="bg-primary p-1.5 rounded-lg">
+        <span class="material-symbols-outlined text-white text-xl">medical_services</span>
+      </div>
+      <h1 class="font-bold text-lg tracking-tight text-primary dark:text-slate-100 uppercase">SmartNav</h1>
+    </div>
+  </div>
+  <nav class="hidden md:flex items-center gap-6 mr-6 border-r border-primary/10 pr-6">
+    <a class="flex items-center gap-2 text-slate-500 hover:text-primary font-bold text-sm uppercase tracking-wider" href="homepage.html">
+      <span class="material-symbols-outlined text-xl">home</span> Home
+    </a>
+    <a class="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider" href="navigation_page.html">
+      <span class="material-symbols-outlined fill-icon text-xl">explore</span> Map
+    </a>
+  </nav>
+</header>
+
+<main class="max-w-[1440px] mx-auto p-4 md:p-6 lg:p-8">
+  <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-[400px] flex-shrink-0 space-y-6">
+
+      <!-- From / To -->
+      <section class="space-y-3">
+        <div class="relative">
+          <label class="text-xs font-bold text-primary/60 uppercase tracking-wider ml-1">Starting Point (QR Station)</label>
+          <div class="mt-1 flex items-center bg-white dark:bg-slate-800 border-2 border-primary/10 rounded-xl p-3 shadow-sm">
+            <span class="material-symbols-outlined text-primary mr-3">my_location</span>
+            <select id="from-select" class="bg-transparent border-none focus:ring-0 w-full font-medium p-0">
+              <option value="">Loading stations...</option>
+            </select>
+          </div>
+        </div>
+        <div class="relative">
+          <label class="text-xs font-bold text-primary/60 uppercase tracking-wider ml-1">Destination</label>
+          <div class="mt-1 flex items-center bg-white dark:bg-slate-800 border-2 border-primary focus-within:border-primary rounded-xl p-3 shadow-sm">
+            <span class="material-symbols-outlined text-primary mr-3">location_on</span>
+            <select id="to-select" class="bg-transparent border-none focus:ring-0 w-full font-medium p-0 appearance-none">
+              <option value="">Select Destination</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wheelchair toggle -->
+      <section class="flex flex-wrap gap-4 items-center justify-between bg-primary/5 dark:bg-primary/20 p-4 rounded-xl">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary">accessible</span>
+          <span class="text-sm font-semibold">Wheelchair Route</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input checked id="wheelchair-toggle" class="sr-only peer" type="checkbox"/>
+          <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+        </label>
+      </section>
+
+      <!-- Quick Destinations -->
+      <section>
+        <h2 class="text-sm font-bold text-primary/60 uppercase tracking-wider mb-3 ml-1">Quick Destinations</h2>
+        <div class="grid grid-cols-3 lg:grid-cols-2 gap-3" id="quick-destinations">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Get Directions Button -->
+      <button id="get-directions-btn" onclick="getDirections()" class="w-full bg-primary text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+        <span class="material-symbols-outlined">directions</span>
+        GET DIRECTIONS
+      </button>
+
+      <!-- Steps / Instructions -->
+      <section id="steps-section" class="space-y-3 hidden">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-primary/60 uppercase tracking-wider">Step-by-Step Guide</h2>
+          <span id="eta-badge" class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full"></span>
+        </div>
+        <div id="steps-list" class="space-y-3"></div>
+      </section>
+
+      <!-- Error message -->
+      <div id="error-msg" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm font-medium"></div>
+
+    </aside>
+
+    <!-- Map Panel -->
+    <section class="flex-grow">
+      <div class="relative w-full h-[400px] lg:h-full lg:min-h-[600px] bg-slate-200 dark:bg-slate-700 rounded-2xl overflow-hidden border-2 border-primary/5 shadow-xl">
+        <div class="absolute inset-0 opacity-30" style="background: url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;"></div>
+
+        <!-- Route visual -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div id="route-visual" class="relative w-full h-full p-8 flex flex-col items-center justify-center">
+            <div class="text-center text-slate-500 dark:text-slate-400">
+              <span class="material-symbols-outlined text-6xl opacity-40">map</span>
+              <p class="text-sm font-medium mt-2 opacity-60">Select a destination to see route</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Controls -->
+        <div class="absolute top-4 right-4 flex flex-col gap-2">
+          <button class="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-lg text-primary hover:bg-slate-50 transition-colors">
+            <span class="material-symbols-outlined">layers</span>
+          </button>
+          <button class="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-lg text-primary hover:bg-slate-50 transition-colors">
+            <span class="material-symbols-outlined">my_location</span>
+          </button>
+        </div>
+
+        <!-- ETA Info overlay -->
+        <div id="map-info" class="hidden absolute bottom-4 left-4 p-4 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm rounded-xl border border-primary/10 shadow-lg">
+          <div class="flex items-center gap-3">
+            <div class="flex flex-col">
+              <span class="text-[10px] font-bold text-slate-500 uppercase">Est. Time</span>
+              <span id="map-eta" class="text-xl font-bold text-primary">–</span>
+            </div>
+            <div class="h-8 w-px bg-primary/10 mx-2"></div>
+            <div class="flex flex-col">
+              <span class="text-[10px] font-bold text-slate-500 uppercase">Steps</span>
+              <span id="map-steps" class="text-xl font-bold text-primary">–</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-primary/10 px-6 py-3 flex items-center justify-between z-50">
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="homepage.html">
+    <span class="material-symbols-outlined">home</span>
+    <span class="text-[10px] font-bold uppercase">Home</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-primary" href="navigation_page.html">
+    <span class="material-symbols-outlined fill-icon">explore</span>
+    <span class="text-[10px] font-bold uppercase">Map</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="emergency_help.html">
+    <span class="material-symbols-outlined">emergency</span>
+    <span class="text-[10px] font-bold uppercase">Emergency</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="help_and_accessibility.html">
+    <span class="material-symbols-outlined">help</span>
+    <span class="text-[10px] font-bold uppercase">Help</span>
+  </a>
+</nav>
+
+<script>
+const API_BASE = 'http://10.19.26.211:5000/api';
+
+const quickIcons = {
+  opd: 'stethoscope', pharmacy: 'pill', emergency: 'emergency',
+  billing: 'payments', lab: 'biotech', radiology: 'radiology',
+  canteen: 'local_cafe', icu: 'monitor_heart', ward_a: 'bed', ward_b: 'bed'
+};
+
+async function loadStationsAndDestinations() {
+  // Load stations into From dropdown
+  try {
+    const sr = await fetch(`${API_BASE}/stations`);
+    const sd = await sr.json();
+    const fromSel = document.getElementById('from-select');
+    fromSel.innerHTML = '<option value="">Select Starting Station</option>' +
+      sd.data.map(s => `<option value="${s.id}">${s.name} (Floor ${s.floor})</option>`).join('');
+  } catch { }
+
+  // Load destinations
+  try {
+    const dr = await fetch(`${API_BASE}/destinations`);
+    const dd = await dr.json();
+    const toSel = document.getElementById('to-select');
+    toSel.innerHTML = '<option value="">Select Destination</option>' +
+      dd.data.map(d => `<option value="${d.id}">${d.name} (Floor ${d.floor})</option>`).join('');
+
+    // Quick destination buttons
+    const qd = document.getElementById('quick-destinations');
+    const shown = ['opd','pharmacy','emergency','billing','lab','radiology'];
+    qd.innerHTML = dd.data.filter(d => shown.includes(d.id)).map(d => `
+      <button onclick="quickNav('${d.id}')" class="flex flex-col items-center justify-center p-4 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl hover:border-primary transition-all group ${d.id==='emergency'?'bg-red-50 dark:bg-red-900/20 border-red-200':''}">
+        <span class="material-symbols-outlined text-${d.id==='emergency'?'red-600':'primary'} mb-2 group-hover:scale-110 transition-transform fill-icon">${quickIcons[d.id]||'location_on'}</span>
+        <span class="text-[10px] font-bold uppercase ${d.id==='emergency'?'text-red-600':''}">${d.name.split(' ')[0]}</span>
+      </button>
+    `).join('');
+  } catch { }
+}
+
+function quickNav(destId) {
+  document.getElementById('to-select').value = destId;
+  // Auto pick entrance if nothing selected
+  const from = document.getElementById('from-select');
+  if (!from.value) from.value = 'entrance';
+  getDirections();
+}
+
+async function getDirections() {
+  const from = document.getElementById('from-select').value;
+  const to = document.getElementById('to-select').value;
+  const errDiv = document.getElementById('error-msg');
+  const stepsSection = document.getElementById('steps-section');
+
+  errDiv.classList.add('hidden');
+  stepsSection.classList.add('hidden');
+
+  if (!from || !to) {
+    errDiv.textContent = 'Please select both a starting station and a destination.';
+    errDiv.classList.remove('hidden');
+    return;
+  }
+
+  const btn = document.getElementById('get-directions-btn');
+  btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Loading...';
+  btn.disabled = true;
+
+  try {
+    const r = await fetch(`${API_BASE}/navigate?from=${from}&to=${to}`);
+    const data = await r.json();
+
+    if (!data.success) {
+      errDiv.textContent = data.message || 'Route not found. Try a different combination.';
+      errDiv.classList.remove('hidden');
+      return;
+    }
+
+    const route = data.data;
+
+    // Update map info
+    document.getElementById('map-info').classList.remove('hidden');
+    document.getElementById('map-eta').textContent = `${route.estimated_minutes} min`;
+    document.getElementById('map-steps').textContent = `${route.total_steps} steps`;
+    document.getElementById('eta-badge').textContent = `~${route.estimated_minutes} min`;
+
+    // Update route visual
+    document.getElementById('route-visual').innerHTML = `
+      <div class="flex flex-col items-center gap-2">
+        <div class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-full">${route.from.name}</div>
+        <div class="w-1 h-16 bg-primary rounded-full relative">
+          <div class="absolute -top-1 -left-2 w-5 h-5 bg-primary rounded-full ring-4 ring-primary/20 flex items-center justify-center"><div class="w-2 h-2 bg-white rounded-full"></div></div>
+          <div class="absolute bottom-0 -left-2"><span class="material-symbols-outlined text-red-600 fill-icon text-3xl">location_on</span></div>
+        </div>
+        <div class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full">${route.to.name}</div>
+      </div>
+    `;
+
+    // Render steps
+    const stepsList = document.getElementById('steps-list');
+    stepsList.innerHTML = route.steps.map((step, i) => `
+      <div class="step-card bg-white dark:bg-slate-800 rounded-xl p-4 border border-primary/10 shadow-sm flex items-start gap-4" style="animation-delay:${i*60}ms">
+        <div class="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+          <span class="text-xl">${step.icon}</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold text-primary/50 uppercase">Step ${step.id}</span>
+            <span class="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium">${step.landmark}</span>
+          </div>
+          <p class="font-semibold text-sm leading-relaxed">${step.instruction}</p>
+          <p class="text-xs text-slate-400 mt-1 italic">${step.imageLabel}</p>
+        </div>
+      </div>
+    `).join('');
+
+    stepsSection.classList.remove('hidden');
+
+  } catch(e) {
+    errDiv.textContent = 'Could not connect to server. Make sure the backend is running.';
+    errDiv.classList.remove('hidden');
+  } finally {
+    btn.innerHTML = '<span class="material-symbols-outlined">directions</span> GET DIRECTIONS';
+    btn.disabled = false;
+  }
+}
+
+// Handle QR scan: ?station=entrance
+const params = new URLSearchParams(window.location.search);
+const scannedStation = params.get('station');
+
+loadStationsAndDestinations().then(() => {
+  if (scannedStation) {
+    document.getElementById('from-select').value = scannedStation;
+  }
+});
+</script>
+</body>
+</html>

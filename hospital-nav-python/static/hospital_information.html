@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hospital Information - SmartNav</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode:"class",
+    theme:{ extend:{ colors:{ "primary":"#351a5b","background-light":"#f7f6f8","background-dark":"#18131f" }, fontFamily:{ "display":["Inter"] } } }
+  }
+</script>
+<style>
+  body { min-height: 100vh; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col bg-white dark:bg-background-dark overflow-x-hidden">
+
+<header class="sticky top-0 z-30 flex items-center bg-white/80 dark:bg-background-dark/80 backdrop-blur-md p-4 md:px-8 border-b border-primary/10 justify-between">
+  <div class="flex items-center gap-4">
+    <a href="homepage.html" class="text-primary flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors cursor-pointer">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <h1 class="hidden md:block text-primary text-xl font-bold">City Hospital</h1>
+  </div>
+  <div class="md:absolute md:left-1/2 md:-translate-x-1/2 flex flex-col items-center md:hidden">
+    <h1 class="text-primary text-lg font-bold">City Hospital</h1>
+    <p class="text-[10px] uppercase tracking-widest text-slate-500">Smart Navigation</p>
+  </div>
+  <nav class="hidden md:flex items-center gap-8 mr-8">
+    <a class="text-slate-500 hover:text-primary text-sm font-medium" href="homepage.html">Home</a>
+    <a class="text-slate-500 hover:text-primary text-sm font-medium" href="navigation_page.html">Map</a>
+    <a class="text-primary font-bold text-sm" href="#">Info</a>
+    <a class="text-slate-500 hover:text-primary text-sm font-medium" href="emergency_help.html">Emergency</a>
+  </nav>
+</header>
+
+<main class="max-w-7xl mx-auto w-full px-4 md:px-8 py-6 md:py-10">
+  <!-- Hero -->
+  <div class="mb-8">
+    <div class="bg-cover bg-center flex flex-col justify-end overflow-hidden rounded-xl md:rounded-2xl min-h-[220px] md:min-h-[350px] relative" style='background-image: linear-gradient(0deg, rgba(53,26,91,0.8) 0%, rgba(53,26,91,0) 70%), url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200");'>
+      <div class="flex flex-col p-6 md:p-10">
+        <span class="text-white/80 text-xs font-medium uppercase tracking-wider mb-2">Information Hub</span>
+        <p class="text-white tracking-tight text-3xl md:text-5xl font-bold leading-tight">Smart Hospital Navigation</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Left Column -->
+    <div class="lg:col-span-4 space-y-8">
+      <section class="bg-white dark:bg-slate-800/40 p-6 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary">info</span>
+          <h2 class="text-xl font-bold">About City Hospital</h2>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">A premier healthcare facility committed to providing world-class medical services. Our smart navigation system helps patients find their way effortlessly across our campus.</p>
+      </section>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+        <div class="bg-primary/5 dark:bg-primary/10 p-5 rounded-xl border border-primary/10 hover:border-primary/30 transition-all">
+          <span class="material-symbols-outlined text-primary mb-3">schedule</span>
+          <h3 class="font-bold text-base text-primary mb-2">Visiting Hours</h3>
+          <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400"><span>Morning</span><span class="font-medium">10 AM - 12 PM</span></div>
+          <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400 mt-1"><span>Evening</span><span class="font-medium">5 PM - 7 PM</span></div>
+        </div>
+        <div class="bg-primary/5 dark:bg-primary/10 p-5 rounded-xl border border-primary/10 hover:border-primary/30 transition-all">
+          <span class="material-symbols-outlined text-primary mb-3">support_agent</span>
+          <h3 class="font-bold text-base text-primary mb-2">Help Desk</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Ext: 404 / 505</p>
+          <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-1">Available 24/7</p>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold mb-4">On-site Facilities</h2>
+        <div class="flex flex-wrap gap-2">
+          <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined text-sm">local_cafe</span><span class="text-sm font-medium">Cafe</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined text-sm">atm</span><span class="text-sm font-medium">ATM</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined text-sm">medical_services</span><span class="text-sm font-medium">Pharmacy</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined text-sm">wifi</span><span class="text-sm font-medium">Free Wi-Fi</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column -->
+    <div class="lg:col-span-8 space-y-8">
+      <!-- Floor Guide — linked to backend navigation -->
+      <section>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold">Campus Floor Guide</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="navigation_page.html?station=entrance&to=emergency" class="flex items-center p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:shadow-md hover:border-primary/40 transition-all">
+            <div class="size-12 bg-primary text-white rounded-lg flex items-center justify-center font-bold text-lg mr-4 shrink-0">G</div>
+            <div class="flex-1"><p class="font-bold text-base">Reception & Emergency</p><p class="text-sm text-slate-500">Main Lobby, Registration, Triage</p></div>
+            <span class="material-symbols-outlined text-slate-300">chevron_right</span>
+          </a>
+          <a href="navigation_page.html?station=entrance&to=opd" class="flex items-center p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:shadow-md hover:border-primary/40 transition-all">
+            <div class="size-12 bg-primary/20 text-primary rounded-lg flex items-center justify-center font-bold text-lg mr-4 shrink-0">1</div>
+            <div class="flex-1"><p class="font-bold text-base">Outpatient Dept (OPD)</p><p class="text-sm text-slate-500">Consultation Rooms 101-140</p></div>
+            <span class="material-symbols-outlined text-slate-300">chevron_right</span>
+          </a>
+          <a href="navigation_page.html?station=entrance&to=radiology" class="flex items-center p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:shadow-md hover:border-primary/40 transition-all">
+            <div class="size-12 bg-primary/20 text-primary rounded-lg flex items-center justify-center font-bold text-lg mr-4 shrink-0">2</div>
+            <div class="flex-1"><p class="font-bold text-base">Inpatient Wards</p><p class="text-sm text-slate-500">General & Private Rooms, ICU</p></div>
+            <span class="material-symbols-outlined text-slate-300">chevron_right</span>
+          </a>
+          <a href="navigation_page.html?station=entrance&to=lab" class="flex items-center p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:shadow-md hover:border-primary/40 transition-all">
+            <div class="size-12 bg-primary/20 text-primary rounded-lg flex items-center justify-center font-bold text-lg mr-4 shrink-0">3</div>
+            <div class="flex-1"><p class="font-bold text-base">Surgery & Labs</p><p class="text-sm text-slate-500">Operation Theatres, Pathology</p></div>
+            <span class="material-symbols-outlined text-slate-300">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="bg-white dark:bg-slate-800/40 p-6 md:p-8 rounded-xl border border-slate-100 dark:border-slate-700">
+        <h2 class="text-xl font-bold mb-6">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <details class="group border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between p-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <span class="font-semibold text-base">How to use this navigation system?</span>
+              <span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="px-4 pb-4 bg-white dark:bg-slate-800">
+              <p class="text-sm text-slate-500 leading-relaxed">Scan any QR code placed at key locations (Entrance, Pharmacy, Lab). You'll be shown step-by-step photo-guided directions to your destination. You can also use the Map page to manually select your starting point and destination.</p>
+            </div>
+          </details>
+          <details class="group border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between p-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <span class="font-semibold text-base">Where is the canteen located?</span>
+              <span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="px-4 pb-4 bg-white dark:bg-slate-800">
+              <p class="text-sm text-slate-500 leading-relaxed">The main cafeteria is on the Ground Floor behind the main reception. Open 7:00 AM to 9:00 PM daily. There is also a 24/7 coffee kiosk in the Emergency Waiting Area.</p>
+            </div>
+          </details>
+          <details class="group border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between p-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <span class="font-semibold text-base">Are there parking facilities?</span>
+              <span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="px-4 pb-4 bg-white dark:bg-slate-800">
+              <p class="text-sm text-slate-500 leading-relaxed">Yes, we have a multi-level parking structure accessible from the main entrance. Validation is available for patients and families at the registration desk.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-4 pb-6 pt-2 z-40">
+  <div class="flex gap-2">
+    <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="homepage.html">
+      <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">home</span></div>
+      <p class="text-[10px] font-medium">Home</p>
+    </a>
+    <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="navigation_page.html">
+      <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">map</span></div>
+      <p class="text-[10px] font-medium">Map</p>
+    </a>
+    <a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+      <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">info</span></div>
+      <p class="text-[10px] font-bold">Info</p>
+    </a>
+    <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="help_and_accessibility.html">
+      <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">person</span></div>
+      <p class="text-[10px] font-medium">Help</p>
+    </a>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

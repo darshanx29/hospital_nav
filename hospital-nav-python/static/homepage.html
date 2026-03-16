@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartNav - Smart Hospital Navigation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: { "primary": "#351a5b", "background-light": "#f7f6f8", "background-dark": "#18131f" },
+        fontFamily: { "display": ["Inter"] },
+        borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .fill-icon { font-variation-settings: 'FILL' 1; }
+  body { min-height: 100dvh; }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+
+<header class="sticky top-0 z-50 bg-white dark:bg-background-dark border-b border-primary/10 px-4 md:px-8 py-3 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <div class="bg-primary p-1.5 rounded-lg">
+      <span class="material-symbols-outlined text-white text-xl">medical_services</span>
+    </div>
+    <h1 class="font-bold text-lg tracking-tight text-primary dark:text-slate-100 uppercase">SmartNav</h1>
+  </div>
+  <nav class="hidden md:flex items-center gap-6">
+    <a class="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider" href="homepage.html">
+      <span class="material-symbols-outlined fill-icon text-xl">home</span> Home
+    </a>
+    <a class="flex items-center gap-2 text-slate-500 hover:text-primary font-bold text-sm uppercase tracking-wider" href="navigation_page.html">
+      <span class="material-symbols-outlined text-xl">explore</span> Navigate
+    </a>
+    <a class="flex items-center gap-2 text-slate-500 hover:text-primary font-bold text-sm uppercase tracking-wider" href="doctor_directory.html">
+      <span class="material-symbols-outlined text-xl">group</span> Doctors
+    </a>
+    <a class="flex items-center gap-2 text-slate-500 hover:text-primary font-bold text-sm uppercase tracking-wider" href="emergency_help.html">
+      <span class="material-symbols-outlined text-xl">emergency</span> Emergency
+    </a>
+  </nav>
+  <div id="server-status" class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border">
+    <span class="w-2 h-2 rounded-full bg-slate-300 animate-pulse" id="status-dot"></span>
+    <span id="status-text">Connecting...</span>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto p-6 md:p-10 space-y-10">
+
+  <!-- Hero -->
+  <section class="text-center space-y-4 py-8">
+    <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-2">
+      <span class="material-symbols-outlined text-base">location_on</span>
+      Smart Hospital Navigation
+    </div>
+    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-50 leading-tight">
+      Find your way,<br/>effortlessly.
+    </h2>
+    <p class="text-lg text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+      Scan a QR code at any station for photo-guided directions to any department.
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center pt-2">
+      <a href="navigation_page.html" class="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+        <span class="material-symbols-outlined">explore</span> Start Navigation
+      </a>
+      <a href="symptom_detector.html" class="bg-white dark:bg-slate-800 border border-primary/20 text-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:border-primary transition-all">
+        <span class="material-symbols-outlined">health_and_safety</span> Check Symptoms
+      </a>
+    </div>
+  </section>
+
+  <!-- Live Stats from Backend -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-primary/10 text-center">
+      <div class="text-3xl font-bold text-primary" id="stat-stations">–</div>
+      <div class="text-xs text-slate-500 font-semibold uppercase mt-1">QR Stations</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-primary/10 text-center">
+      <div class="text-3xl font-bold text-primary" id="stat-destinations">–</div>
+      <div class="text-xs text-slate-500 font-semibold uppercase mt-1">Destinations</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-primary/10 text-center">
+      <div class="text-3xl font-bold text-green-600" id="stat-equipment">–</div>
+      <div class="text-xs text-slate-500 font-semibold uppercase mt-1">Equipment Available</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-primary/10 text-center">
+      <div class="text-3xl font-bold text-primary" id="stat-routes">5</div>
+      <div class="text-xs text-slate-500 font-semibold uppercase mt-1">Routes Ready</div>
+    </div>
+  </section>
+
+  <!-- Quick Nav Cards -->
+  <section>
+    <h3 class="text-sm font-bold text-primary/60 uppercase tracking-wider mb-4">Quick Access</h3>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <a href="navigation_page.html" class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl hover:border-primary hover:shadow-lg transition-all group">
+        <span class="material-symbols-outlined text-primary text-4xl mb-3 group-hover:scale-110 transition-transform">explore</span>
+        <span class="font-bold text-sm">Navigation</span>
+        <span class="text-xs text-slate-400 mt-1">Photo-guided routes</span>
+      </a>
+      <a href="symptom_detector.html" class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl hover:border-primary hover:shadow-lg transition-all group">
+        <span class="material-symbols-outlined text-primary text-4xl mb-3 group-hover:scale-110 transition-transform">health_and_safety</span>
+        <span class="font-bold text-sm">Symptom Checker</span>
+        <span class="text-xs text-slate-400 mt-1">Find the right dept.</span>
+      </a>
+      <a href="doctor_directory.html" class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl hover:border-primary hover:shadow-lg transition-all group">
+        <span class="material-symbols-outlined text-primary text-4xl mb-3 group-hover:scale-110 transition-transform">group</span>
+        <span class="font-bold text-sm">Doctors</span>
+        <span class="text-xs text-slate-400 mt-1">Directory & schedules</span>
+      </a>
+      <a href="emergency_help.html" class="flex flex-col items-center justify-center p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 rounded-xl hover:bg-red-100 transition-all group">
+        <span class="material-symbols-outlined text-red-600 fill-icon text-4xl mb-3 group-hover:scale-110 transition-transform">emergency</span>
+        <span class="font-bold text-sm text-red-600">Emergency</span>
+        <span class="text-xs text-red-400 mt-1">Immediate help</span>
+      </a>
+      <a href="hospital_information.html" class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl hover:border-primary hover:shadow-lg transition-all group">
+        <span class="material-symbols-outlined text-primary text-4xl mb-3 group-hover:scale-110 transition-transform">info</span>
+        <span class="font-bold text-sm">Hospital Info</span>
+        <span class="text-xs text-slate-400 mt-1">Hours, floors, FAQ</span>
+      </a>
+      <a href="help_and_accessibility.html" class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl hover:border-primary hover:shadow-lg transition-all group">
+        <span class="material-symbols-outlined text-primary text-4xl mb-3 group-hover:scale-110 transition-transform">accessibility</span>
+        <span class="font-bold text-sm">Accessibility</span>
+        <span class="text-xs text-slate-400 mt-1">Help & support</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Live Equipment Status -->
+  <section class="bg-white dark:bg-slate-800 rounded-xl border border-primary/10 overflow-hidden">
+    <div class="px-6 py-4 border-b border-primary/10 flex items-center justify-between">
+      <h3 class="font-bold text-primary flex items-center gap-2">
+        <span class="material-symbols-outlined">inventory_2</span> Live Equipment Locations
+      </h3>
+      <span class="text-xs text-slate-400">Updated from server</span>
+    </div>
+    <div id="equipment-list" class="divide-y divide-slate-100 dark:divide-slate-700">
+      <div class="p-6 text-center text-slate-400 text-sm">Loading equipment...</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-primary/10 px-6 py-3 flex items-center justify-between z-50">
+  <a class="flex flex-col items-center gap-1 text-primary" href="homepage.html">
+    <span class="material-symbols-outlined fill-icon">home</span>
+    <span class="text-[10px] font-bold uppercase">Home</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="navigation_page.html">
+    <span class="material-symbols-outlined">explore</span>
+    <span class="text-[10px] font-bold uppercase">Navigate</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="emergency_help.html">
+    <span class="material-symbols-outlined">emergency</span>
+    <span class="text-[10px] font-bold uppercase">Emergency</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="help_and_accessibility.html">
+    <span class="material-symbols-outlined">help</span>
+    <span class="text-[10px] font-bold uppercase">Help</span>
+  </a>
+</nav>
+
+<script src="api.js"></script>
+<script>
+const API_BASE = 'http://10.19.26.211:5000/api';
+
+async function init() {
+  // Server status check
+  try {
+    const r = await fetch(`${API_BASE}/stations`);
+    const data = await r.json();
+    document.getElementById('status-dot').className = 'w-2 h-2 rounded-full bg-green-500';
+    document.getElementById('status-text').textContent = 'Server Online';
+    document.getElementById('server-status').className = 'flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-green-200 bg-green-50 text-green-700';
+    document.getElementById('stat-stations').textContent = data.data.length;
+  } catch {
+    document.getElementById('status-dot').className = 'w-2 h-2 rounded-full bg-red-500';
+    document.getElementById('status-text').textContent = 'Server Offline';
+    document.getElementById('server-status').className = 'flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-red-200 bg-red-50 text-red-700';
+  }
+
+  // Destinations count
+  try {
+    const d = await fetch(`${API_BASE}/destinations`);
+    const dd = await d.json();
+    document.getElementById('stat-destinations').textContent = dd.data.length;
+  } catch {}
+
+  // Equipment
+  try {
+    const e = await fetch(`${API_BASE}/equipment?available=true`);
+    const ed = await e.json();
+    document.getElementById('stat-equipment').textContent = ed.total;
+
+    const all = await fetch(`${API_BASE}/equipment`);
+    const alld = await all.json();
+    const list = document.getElementById('equipment-list');
+    list.innerHTML = alld.data.map(item => `
+      <div class="flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">${item.icon}</span>
+          <div>
+            <p class="font-semibold text-sm">${item.name}</p>
+            <p class="text-xs text-slate-500">${item.location} · Floor ${item.floor}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs px-2 py-1 rounded-full font-bold ${item.available ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'}">
+            ${item.available ? 'Available' : 'In Use'}
+          </span>
+          <span class="text-[10px] text-slate-400">${item.updated_by}</span>
+        </div>
+      </div>
+    `).join('');
+  } catch {}
+}
+
+init();
+</script>
+</body>
+</html>

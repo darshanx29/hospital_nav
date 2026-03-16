@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: { colors: { "primary": "#351a5b", "background-light": "#f7f6f8", "background-dark": "#18131f" }, fontFamily: { "display": ["Inter", "sans-serif"] } } }
+  }
+</script>
+<title>Symptom Checker - SmartNav</title>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-3 md:px-8">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <a href="homepage.html" class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors text-primary">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="bg-primary p-1.5 rounded-lg">
+        <span class="material-symbols-outlined text-white text-xl">local_hospital</span>
+      </div>
+      <h1 class="font-bold text-lg tracking-tight text-primary dark:text-slate-100">SmartNav</h1>
+    </div>
+    <div class="w-10"></div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto p-6 md:p-12 space-y-12">
+  <section class="text-center space-y-3">
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-50">Where does it hurt?</h2>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Select your symptoms to receive guidance and navigation to the right department.</p>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Symptoms Grid -->
+    <section class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <!-- Each button calls selectSymptom() -->
+      <button onclick="selectSymptom('fever','General Medicine','opd','Low')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">device_thermostat</span>
+        <span class="font-semibold text-lg">Fever</span>
+      </button>
+      <button onclick="selectSymptom('cough','Pulmonology','opd','Low')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">air</span>
+        <span class="font-semibold text-lg">Cough</span>
+      </button>
+      <button onclick="selectSymptom('chest_pain','Cardiology','emergency','High')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">favorite</span>
+        <span class="font-semibold text-lg">Chest Pain</span>
+      </button>
+      <button onclick="selectSymptom('headache','Neurology','opd','Medium')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">psychology</span>
+        <span class="font-semibold text-lg">Headache</span>
+      </button>
+      <button onclick="selectSymptom('stomach_pain','Gastroenterology','opd','Medium')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">gastroenterology</span>
+        <span class="font-semibold text-lg">Stomach Pain</span>
+      </button>
+      <button onclick="selectSymptom('breathing','Pulmonology','emergency','High')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">respiratory_rate</span>
+        <span class="font-semibold text-lg">Breathing</span>
+      </button>
+      <button onclick="selectSymptom('injury','Orthopedic','emergency','High')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">healing</span>
+        <span class="font-semibold text-lg">Injury</span>
+      </button>
+      <button onclick="selectSymptom('vomiting','General Medicine','opd','Medium')" class="symptom-btn flex flex-col items-center justify-center p-8 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary/40 hover:bg-primary/5 transition-all group">
+        <span class="material-symbols-outlined text-5xl mb-4 text-primary group-hover:scale-110 transition-transform">sick</span>
+        <span class="font-semibold text-lg">Vomiting</span>
+      </button>
+    </section>
+
+    <!-- Assessment Result -->
+    <section class="lg:col-span-5 bg-white dark:bg-slate-800/40 border border-primary/20 rounded-2xl overflow-hidden shadow-2xl shadow-primary/5 sticky top-24">
+      <div class="px-8 py-6 border-b border-primary/10 flex items-center gap-3 bg-primary/5">
+        <span class="material-symbols-outlined text-primary text-2xl">analytics</span>
+        <h3 class="font-bold text-xl text-primary">Assessment Result</h3>
+      </div>
+      <div class="p-8 space-y-4" id="result-panel">
+        <div class="text-center py-6 text-slate-400">
+          <span class="material-symbols-outlined text-5xl opacity-40">touch_app</span>
+          <p class="mt-2 text-sm font-medium">Select a symptom to see recommended department</p>
+        </div>
+      </div>
+      <div class="px-8 pb-8 hidden" id="nav-btn-wrapper">
+        <a id="nav-btn" href="#" class="w-full bg-primary text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 shadow-xl shadow-primary/30 hover:bg-primary/90 transition-all text-lg">
+          <span class="material-symbols-outlined">directions</span> Start Live Navigation
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="text-center pt-8 pb-12">
+    <div class="inline-flex items-center gap-3 px-6 py-3 bg-slate-100 dark:bg-slate-800/80 rounded-full text-sm text-slate-500 border border-slate-200 dark:border-slate-700">
+      <span class="material-symbols-outlined text-lg">info</span>
+      <p>This tool provides basic guidance and does not replace a professional medical diagnosis.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+const API_BASE = 'http://10.19.26.211:5000/api';
+
+// Symptom → destination mapping aligned with backend
+const deptToDestination = {
+  'opd': 'opd', 'emergency': 'emergency', 'lab': 'lab', 'radiology': 'radiology'
+};
+
+const urgencyColor = {
+  'Low': 'bg-green-100 text-green-700',
+  'Medium': 'bg-yellow-100 text-yellow-700',
+  'High': 'bg-red-100 text-red-700'
+};
+
+const deptFloor = {
+  'General Medicine': 'Floor 1 – OPD',
+  'Cardiology': 'Floor 2 – Room 204',
+  'Pulmonology': 'Floor 1 – Room 120',
+  'Neurology': 'Floor 4 – Room 408',
+  'Gastroenterology': 'Floor 1 – Room 115',
+  'Orthopedic': 'Floor 3 – Room 312',
+};
+
+function selectSymptom(symptom, dept, destination, urgency) {
+  // Highlight selected button
+  document.querySelectorAll('.symptom-btn').forEach(b => b.classList.remove('border-primary/60','bg-primary/5','ring-2','ring-primary/20'));
+  event.currentTarget.classList.add('border-primary/60','bg-primary/5','ring-2','ring-primary/20');
+
+  const panel = document.getElementById('result-panel');
+  const urgClass = urgencyColor[urgency] || urgencyColor['Low'];
+
+  panel.innerHTML = `
+    <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center gap-4">
+        <div class="p-2 bg-primary/5 rounded-lg"><span class="material-symbols-outlined text-primary/70">apartment</span></div>
+        <span class="text-slate-600 font-medium">Suggested Department</span>
+      </div>
+      <span class="font-bold text-lg">${dept}</span>
+    </div>
+    <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center gap-4">
+        <div class="p-2 bg-primary/5 rounded-lg"><span class="material-symbols-outlined text-primary/70">priority_high</span></div>
+        <span class="text-slate-600 font-medium">Urgency Level</span>
+      </div>
+      <div class="flex items-center gap-2 px-4 py-1.5 rounded-full ${urgClass} text-sm font-bold">
+        <span class="size-2.5 rounded-full ${urgency==='Low'?'bg-green-500':urgency==='High'?'bg-red-500':'bg-yellow-500'} animate-pulse"></span>
+        ${urgency}
+      </div>
+    </div>
+    <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center gap-4">
+        <div class="p-2 bg-primary/5 rounded-lg"><span class="material-symbols-outlined text-primary/70">meeting_room</span></div>
+        <span class="text-slate-600 font-medium">Location</span>
+      </div>
+      <span class="font-bold text-sm text-right">${deptFloor[dept] || 'See Navigation'}</span>
+    </div>
+  `;
+
+  // Set navigation button link → navigate from entrance to the destination
+  const navBtn = document.getElementById('nav-btn');
+  navBtn.href = `navigation_page.html?station=entrance&to=${destination}`;
+  document.getElementById('nav-btn-wrapper').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Help & Accessibility - SmartNav</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode:"class",
+    theme:{ extend:{ colors:{ "primary":"#351a5b","background-light":"#f7f6f8","background-dark":"#18131f" }, fontFamily:{ "display":["Inter"] } } }
+  }
+</script>
+<style>
+  body { min-height: 100vh; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-3 md:px-8">
+  <div class="max-w-4xl mx-auto flex items-center justify-between">
+    <a href="homepage.html" class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors text-primary">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="bg-primary p-1.5 rounded-lg">
+        <span class="material-symbols-outlined text-white text-xl">local_hospital</span>
+      </div>
+      <h1 class="font-bold text-lg text-primary dark:text-slate-100">SmartNav</h1>
+    </div>
+    <div class="w-10"></div>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto p-6 md:p-10 space-y-8">
+
+  <section class="text-center space-y-3">
+    <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-semibold">
+      <span class="material-symbols-outlined text-base">accessibility</span> Help & Accessibility
+    </div>
+    <h2 class="text-3xl font-bold text-slate-900 dark:text-slate-50">How can we help you?</h2>
+    <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto">This app is designed to be fully accessible. Here are the features and ways to get help.</p>
+  </section>
+
+  <!-- Accessibility features -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-primary/10 space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-primary/10 p-3 rounded-xl"><span class="material-symbols-outlined text-primary text-2xl">qr_code_scanner</span></div>
+        <h3 class="font-bold text-base">QR Code Navigation</h3>
+      </div>
+      <p class="text-sm text-slate-500">Scan QR codes placed at key locations throughout the hospital to instantly get directions from your current position.</p>
+      <a href="navigation_page.html" class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+        <span class="material-symbols-outlined text-base">arrow_forward</span> Try navigation
+      </a>
+    </div>
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-primary/10 space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-primary/10 p-3 rounded-xl"><span class="material-symbols-outlined text-primary text-2xl">accessible</span></div>
+        <h3 class="font-bold text-base">Wheelchair Routes</h3>
+      </div>
+      <p class="text-sm text-slate-500">All routes include wheelchair-accessible options with lifts and ramps indicated at every step.</p>
+      <a href="emergency_help.html" class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+        <span class="material-symbols-outlined text-base">arrow_forward</span> Request wheelchair
+      </a>
+    </div>
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-primary/10 space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-primary/10 p-3 rounded-xl"><span class="material-symbols-outlined text-primary text-2xl">volume_up</span></div>
+        <h3 class="font-bold text-base">Voice Guidance</h3>
+      </div>
+      <p class="text-sm text-slate-500">Each navigation step can be read aloud using your device's accessibility features for visually impaired patients.</p>
+    </div>
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-primary/10 space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-primary/10 p-3 rounded-xl"><span class="material-symbols-outlined text-primary text-2xl">translate</span></div>
+        <h3 class="font-bold text-base">Multi-Language</h3>
+      </div>
+      <p class="text-sm text-slate-500">The app supports multiple languages. Use the language selector in the top navigation to switch.</p>
+    </div>
+  </div>
+
+  <!-- Contact Help -->
+  <section class="bg-white dark:bg-slate-800 rounded-xl border border-primary/10 overflow-hidden">
+    <div class="px-6 py-4 border-b border-primary/10 bg-primary/5">
+      <h3 class="font-bold text-primary flex items-center gap-2">
+        <span class="material-symbols-outlined">support_agent</span> Contact Support
+      </h3>
+    </div>
+    <div class="divide-y divide-slate-100 dark:divide-slate-700">
+      <a href="tel:112" class="flex items-center justify-between px-6 py-5 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors group">
+        <div class="flex items-center gap-4">
+          <span class="material-symbols-outlined text-red-600 text-2xl">emergency</span>
+          <div>
+            <p class="font-bold text-red-600">Emergency — 112</p>
+            <p class="text-xs text-slate-400">Immediate life-threatening help</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-slate-300 group-hover:text-red-500">chevron_right</span>
+      </a>
+      <a href="tel:204" class="flex items-center justify-between px-6 py-5 hover:bg-primary/5 transition-colors group">
+        <div class="flex items-center gap-4">
+          <span class="material-symbols-outlined text-primary text-2xl">phone_in_talk</span>
+          <div>
+            <p class="font-bold">Hospital Help Desk — Ext. 204</p>
+            <p class="text-xs text-slate-400">General queries, 24/7</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-slate-300 group-hover:text-primary">chevron_right</span>
+      </a>
+      <div class="flex items-center justify-between px-6 py-5">
+        <div class="flex items-center gap-4">
+          <span class="material-symbols-outlined text-primary text-2xl">computer</span>
+          <div>
+            <p class="font-bold">IT / App Support</p>
+            <p class="text-xs text-slate-400">Backend running at 10.19.26.211:5000</p>
+          </div>
+        </div>
+        <span id="server-ping" class="text-xs font-bold px-3 py-1.5 rounded-full border">Checking...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Version Info -->
+  <section class="bg-primary/5 rounded-xl p-6 text-center space-y-2">
+    <p class="text-sm font-bold text-primary">SmartNav v1.0.0</p>
+    <p class="text-xs text-slate-500">Backend: Flask/Python · Frontend: HTML + Tailwind</p>
+    <p class="text-xs text-slate-400">© 2024 City Hospital Smart Navigation System</p>
+  </section>
+
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-primary/10 px-6 py-3 flex items-center justify-between z-50">
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="homepage.html">
+    <span class="material-symbols-outlined">home</span><span class="text-[10px] font-bold uppercase">Home</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="navigation_page.html">
+    <span class="material-symbols-outlined">explore</span><span class="text-[10px] font-bold uppercase">Navigate</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-slate-400" href="emergency_help.html">
+    <span class="material-symbols-outlined">emergency</span><span class="text-[10px] font-bold uppercase">Emergency</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-primary" href="#">
+    <span class="material-symbols-outlined fill-icon">help</span><span class="text-[10px] font-bold uppercase">Help</span>
+  </a>
+</nav>
+
+<script>
+async function pingServer() {
+  const el = document.getElementById('server-ping');
+  try {
+    const r = await fetch('http://10.19.26.211:5000/health');
+    const d = await r.json();
+    el.textContent = '✅ Online';
+    el.className = 'text-xs font-bold px-3 py-1.5 rounded-full border border-green-200 bg-green-50 text-green-700';
+  } catch {
+    el.textContent = '❌ Offline';
+    el.className = 'text-xs font-bold px-3 py-1.5 rounded-full border border-red-200 bg-red-50 text-red-700';
+  }
+}
+pingServer();
+</script>
+</body>
+</html>
